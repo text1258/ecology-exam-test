@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Тренажёр по экологии</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap" rel="stylesheet">
 <style>
 /* Layout: одна колонка до 760px; шапка с кругом и полосой прогресса, ниже карточка вопроса и навигация */
 :root{
@@ -236,32 +236,103 @@ table.data th{background:var(--sunken);font-weight:600;font-size:12.5px}
   .score{font-size:40px}
 }
 .round-sql,.mi-sql{display:none!important}
-/* Тема «Бланк» */
+/* Тема «Гербарий»: тёплая бумага, мох, чернила */
 :root{
-  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F2F2; --line:#111111; --fg:#111111; --muted:#555555;
-  --accent:#111111; --accent-ink:#FFFFFF; --accent-soft:#E6E6E6;
-  --ok:#0B6B0B; --ok-soft:#E5F2E5; --bad:#B00000; --bad-soft:#F7E1E1; --maybe:#7A5A00; --maybe-soft:#F5EDD5;
-  --font-display:Arial,Helvetica,sans-serif; --font-body:Arial,Helvetica,sans-serif; --font-mono:"Courier New",Courier,monospace;
+  --bg:#F3EFE4; --surface:#FBF9F3; --sunken:#ECE6D6; --line:#D6CDB8; --line-strong:#B9AE94;
+  --fg:#22281F; --muted:#6B6A5C;
+  --accent:#2E5B3C; --accent-ink:#FBF9F3; --accent-soft:#E2E8D6;
+  --ok:#2F6F3E; --ok-soft:#E1ECDA; --bad:#A9432B; --bad-soft:#F5E2D9; --maybe:#8A6414; --maybe-soft:#F3E9CF;
+  --font-display:"Literata",Georgia,"Times New Roman",serif;
+  --font-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#000; --surface:#000; --sunken:#1A1A1A; --line:#EEE; --fg:#EEE; --muted:#AAA;
-    --accent:#EEE; --accent-ink:#000; --accent-soft:#2A2A2A;
-    --ok:#6FCF6F; --ok-soft:#0F2A0F; --bad:#FF6B6B; --bad-soft:#2E0E0E; --maybe:#E0C060; --maybe-soft:#2A2410;
+    --bg:#151A16; --surface:#1C221D; --sunken:#242B25; --line:#333C34; --line-strong:#4A554B;
+    --fg:#E7E4D8; --muted:#9C9F90;
+    --accent:#9CC29F; --accent-ink:#151A16; --accent-soft:#263427;
+    --ok:#8CC795; --ok-soft:#1F3122; --bad:#E5927A; --bad-soft:#3A231C; --maybe:#D9B45E; --maybe-soft:#352C16;
+    color-scheme:dark;
   }
 }
-*{border-radius:0!important;box-shadow:none!important}
-.card,.panel{border:1px solid var(--line)}
-.qtext{font-size:18px;font-weight:700}
-.tag{background:none;color:var(--fg);border:1px solid var(--line);font-weight:400}
-.brand-mark{background:none;color:var(--fg);border:2px solid var(--fg)}
-.brand-name{font-weight:700}
-.opt.sel{background:var(--fg);color:var(--bg)} .opt.sel .box{border-color:var(--bg);background:var(--bg)}
-.seg::before{height:8px;background:var(--sunken);border:1px solid var(--line)}
-.seg.cur::before{height:8px;background:var(--fg)}
-.fb-v{font-size:18px} .h1{font-weight:700}
-.legend{border:1px solid var(--line)}
-.btn.primary:hover:not(:disabled){filter:none;text-decoration:underline}
+body{font-size:16px;line-height:1.55}
+::selection{background:var(--accent-soft)}
+
+/* Шапка */
+.top{background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{background:var(--bg)}
+.brand{gap:12px}
+.brand-mark{background:none;padding:0;border-radius:0;color:var(--accent);display:block;width:34px;height:34px}
+.brand-mark svg{display:block;width:100%;height:100%}
+.brand-name{font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:-.005em}
+.brand-sub{font-size:12.5px}
+.btn{border-radius:999px;font-weight:500;border-color:var(--line-strong);background:transparent;padding:8px 16px}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){filter:none;background:color-mix(in srgb,var(--accent) 88%,var(--fg));color:var(--accent-ink)}
+.btn[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.round-name{font-family:var(--font-display);font-weight:600;font-size:15px}
+.strip{gap:3px;height:16px}
+.seg::before{height:4px;border-radius:2px;background:var(--line)}
+.seg.cur::before{height:12px;border-radius:2px;background:var(--accent)}
+
+/* Карточка — лист гербария */
+.main{padding-block:24px 64px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:26px 28px 24px;gap:16px;position:relative}
+.card::before{content:"";position:absolute;left:-1px;top:22px;bottom:22px;width:3px;background:var(--accent);border-radius:0 2px 2px 0;opacity:.85}
+.card.is-ok{border-color:var(--ok)} .card.is-ok::before{background:var(--ok)}
+.card.is-bad{border-color:var(--bad)} .card.is-bad::before{background:var(--bad)}
+.qmeta{gap:8px 14px;font-size:12px;letter-spacing:.02em;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.qnum{font-family:var(--font-display);font-weight:600;font-size:22px;color:var(--accent);line-height:1;font-variant-numeric:oldstyle-nums}
+.tag{background:none;color:var(--muted);border:1px solid var(--line-strong);border-radius:3px;padding:1px 8px;font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.qtext{font-family:var(--font-display);font-size:21px;line-height:1.4;font-weight:500;letter-spacing:-.005em}
+.hint{font-style:italic;font-size:13.5px}
+
+.opt{border-radius:4px;border-color:var(--line);background:transparent;padding:12px 14px;font-size:15.5px}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.box{border-width:1.5px;border-color:var(--line-strong);border-radius:3px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .box{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}
+
+.chip-opt,.ord-item,.letbtn,.mrow,.menu-item,.row,.panel,.legend{border-radius:4px}
+.letbtn{background:transparent;border-color:var(--line-strong)}
+.legend{background:var(--sunken)}
+.inp{border-radius:0;border:0;border-bottom:1.5px solid var(--line-strong);background:transparent;padding:8px 2px;font-family:var(--font-display);font-size:19px}
+.inp:focus{outline:0;border-bottom-color:var(--accent)}
+
+/* Пропуски в тексте — как поля в бланке */
+.dtext{font-family:var(--font-display);font-size:19px;line-height:2.15}
+.dsel{font-family:var(--font-body);font-size:15.5px;border:0;border-bottom:1.5px solid var(--accent);border-radius:0;background:var(--accent-soft);padding:2px 26px 2px 8px;color:var(--fg);
+  appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);
+  background-position:calc(100% - 13px) 55%,calc(100% - 8px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.dsel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dsel.good{background-color:var(--ok-soft);border-bottom-color:var(--ok);color:var(--ok);background-image:none;padding-right:8px}
+.dsel.wrong{background-color:var(--bad-soft);border-bottom-color:var(--bad);color:var(--bad);background-image:none;padding-right:8px;text-decoration:line-through;text-decoration-thickness:1px}
+.dfix{font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--ok)}
+
+/* Обратная связь */
+.fb{border-top:1px dashed var(--line);padding-top:16px}
+.fb-v{font-family:var(--font-display);font-weight:600;font-size:22px}
+.fb-h{font-size:11px;letter-spacing:.1em}
+.fb-ans{font-family:var(--font-display);font-weight:500;font-size:17px}
+.fb-ex{line-height:1.6}
+
+.h1{font-family:var(--font-display);font-weight:600;font-size:28px}
+.score{font-family:var(--font-display);font-weight:600;font-size:56px}
+.bar{height:6px;border-radius:3px}
+.num{font-family:var(--font-display);font-size:14px;background:transparent;border:1px solid var(--line)}
+.row.ok .num{border-color:var(--ok)} .row.bad .num{border-color:var(--bad)}
+.fchip{border-radius:999px;background:transparent;border-color:var(--line-strong)}
+.sec-h{font-family:var(--font-display);text-transform:none;letter-spacing:0;font-size:15px;font-style:italic;color:var(--fg);margin:18px 0 4px}
+.pos{font-family:var(--font-display);font-size:14px}
+
+@media (max-width:600px){
+  .card{padding:20px 18px}
+  .qtext{font-size:18.5px}
+  .dtext{font-size:17px}
+  .brand-name{font-size:16px}
+}
 
 @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important} }
 </style>
@@ -270,7 +341,7 @@ table.data th{background:var(--sunken);font-weight:600;font-size:12.5px}
   <div class="wrap top-in">
     <div class="top-row">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">ЭК</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M17 31 C17 22 16 14 19 4"/><path d="M17.2 22 C12 21 8.5 17 8 12 C13 12.5 16.5 16 17.2 22Z" fill="currentColor" fill-opacity=".18"/><path d="M17.6 15 C21.5 14.5 25 11.5 26 7 C21.5 7.2 18.3 10.5 17.6 15Z" fill="currentColor" fill-opacity=".18"/><path d="M17.1 26.5 C20.5 26 23.5 24 24.5 20.5 C21 20.8 18 23 17.1 26.5Z" fill="currentColor" fill-opacity=".18"/></svg></span>
         <div>
           <div class="brand-name">Тренажёр по экологии · экзамен</div>
           <div id="brand-sub" class="brand-sub"></div>
